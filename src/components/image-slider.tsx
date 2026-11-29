@@ -37,6 +37,7 @@ export function ImageSlider({ images }: { images: readonly ProjectImage[] }) {
                   width={image.width}
                   height={image.height}
                   loading={index === 0 ? "eager" : "lazy"}
+                  draggable={false}
                   className="max-h-[520px] w-auto max-w-full object-contain"
                 />
               </div>

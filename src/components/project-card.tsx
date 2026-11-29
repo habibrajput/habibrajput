@@ -26,6 +26,7 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         width={800}
         height={354}
+        draggable={false}
         className="relative h-40 w-full object-cover object-top"
         onError={() => setImageError(true)}
       />

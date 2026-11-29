@@ -19,6 +19,7 @@ export function MediaContainer({
         <img
           src={src}
           alt={alt}
+          draggable={false}
           className="w-full h-full object-cover object-center max-w-full max-h-full"
         />
       ) : (

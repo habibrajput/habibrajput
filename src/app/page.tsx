@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { ArrowRight, ArrowUpRight, FileText, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Sparkles } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { AvailabilityLine } from "@/components/availability-line";
 import { CONTACT_LINKS } from "@/components/contact-links";
@@ -21,6 +21,7 @@ import GitHubSection from "@/components/section/github-section";
 import LinkedInSection from "@/components/section/linkedin-section";
 import GallerySection from "@/components/section/gallery-section";
 import { ContactForm } from "@/components/contact-form";
+import { ViewCvButton } from "@/components/view-cv-button";
 
 const D = 0.04;
 const CORE_STACK = DATA.skills.slice(0, 12);
@@ -57,7 +58,7 @@ function ContactIcons({ placement }: { placement: "hero" | "contact" }) {
 
 function LogoDot({ src, alt }: { src?: string; alt: string }) {
   return src ? (
-    <img src={src} alt={alt} className="size-10 shrink-0 rounded-full border border-border bg-white object-contain p-1" />
+    <img src={src} alt={alt} draggable={false} className="size-10 shrink-0 rounded-full border border-border bg-white object-contain p-1" />
   ) : (
     <div className="size-10 shrink-0 rounded-full border border-border bg-muted" />
   );
@@ -122,14 +123,7 @@ export default function Page() {
               <AvailabilityLine />
               <div className="flex flex-wrap items-center gap-2">
                 <ContactIcons placement="hero" />
-                <a
-                  href={DATA.cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm font-medium transition-colors hover:bg-muted"
-                >
-                  <FileText className="size-4" aria-hidden /> View CV
-                </a>
+                <ViewCvButton />
               </div>
             </div>
           </div>
@@ -187,6 +181,7 @@ export default function Page() {
               width={800}
               height={354}
               priority
+              draggable={false}
               className="hidden w-1/2 object-cover object-left-top sm:block"
             />
           </Link>
@@ -215,6 +210,7 @@ export default function Page() {
                     alt=""
                     loading="eager"
                     decoding="async"
+                    draggable={false}
                     className="size-8 shrink-0 rounded-full border border-border bg-white object-contain p-0.5"
                   />
                   <span className="flex flex-col leading-tight">
@@ -398,14 +394,7 @@ export default function Page() {
                 </a>
                 <div className="flex flex-wrap items-center gap-2">
                   <ContactIcons placement="contact" />
-                  <a
-                    href={DATA.cvUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm font-medium transition-colors hover:bg-muted"
-                  >
-                    <FileText className="size-4" aria-hidden /> View CV
-                  </a>
+                  <ViewCvButton />
                 </div>
               </div>
             </div>

@@ -322,7 +322,7 @@ export default async function ProjectPage({
                 </span>
               </div>
               {next.images[0] && (
-                <Image src={next.images[0].src} alt={next.images[0].alt} width={800} height={354} className="hidden w-2/5 object-cover object-left-top sm:block" />
+                <Image src={next.images[0].src} alt={next.images[0].alt} width={800} height={354} draggable={false} className="hidden w-2/5 object-cover object-left-top sm:block" />
               )}
             </Link>
           </Tile>

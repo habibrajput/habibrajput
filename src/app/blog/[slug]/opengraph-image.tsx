@@ -142,7 +142,7 @@ export default async function Image({
                             <div style={styles.wrapper}>
                                 {imageUrl && (
                                     <div style={styles.imageSection}>
-                                        <img src={imageUrl} alt="Blog Post" style={styles.image} />
+                                        <img src={imageUrl} alt="Blog Post" style={styles.image} draggable={false} />
                                     </div>
                                 )}
                                 <div style={styles.mainContainer}>
@@ -186,7 +186,7 @@ export default async function Image({
                         <div style={styles.wrapper}>
                             {imageUrl && (
                                 <div style={styles.imageSection}>
-                                    <img src={imageUrl} alt={title} style={styles.image} />
+                                    <img src={imageUrl} alt={title} style={styles.image} draggable={false} />
                                 </div>
                             )}
                             <div style={styles.mainContainer}>

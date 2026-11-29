@@ -2,8 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FileText } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ViewCvButton } from "@/components/view-cv-button";
 import { AvailabilityLine } from "@/components/availability-line";
 import { CONTACT_LINKS } from "@/components/contact-links";
 import { LANDING_SECTIONS } from "@/components/landing/section-nav";
@@ -100,15 +100,9 @@ export function SplitLayout({ children }: { children: React.ReactNode }) {
               ))}
             </motion.ul>
 
-            <motion.a
-              variants={itemVariants}
-              href={DATA.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            >
-              <FileText className="size-4" aria-hidden /> View CV
-            </motion.a>
+            <motion.div variants={itemVariants}>
+              <ViewCvButton variant="solid" />
+            </motion.div>
 
             <motion.nav
               variants={itemVariants}

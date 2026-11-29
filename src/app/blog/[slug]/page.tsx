@@ -167,7 +167,7 @@ export default async function Blog({
       <Tile delay={D * 4}>
         <div className="flex flex-col gap-8 py-4 lg:flex-row lg:gap-12">
           <aside className="flex shrink-0 items-center gap-3 lg:w-48 lg:flex-col lg:items-start lg:self-start lg:sticky lg:top-12">
-            <img src={DATA.avatarUrl} alt={DATA.name} className="size-12 rounded-xl object-cover" />
+            <img src={DATA.avatarUrl} alt={DATA.name} draggable={false} className="size-12 rounded-xl object-cover" />
             <div className="flex flex-col">
               <span className="text-sm font-semibold">{DATA.name}</span>
               <span className="text-xs text-muted-foreground">Senior Software Engineer</span>

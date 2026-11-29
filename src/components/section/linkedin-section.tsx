@@ -31,6 +31,7 @@ export default function LinkedInSection({ showHeader = true }: { showHeader?: bo
               <img
                 src={DATA.avatarUrl}
                 alt={DATA.name}
+                draggable={false}
                 className="size-10 rounded-full object-cover"
               />
               <div className="min-w-0 flex-1">
@@ -49,6 +50,7 @@ export default function LinkedInSection({ showHeader = true }: { showHeader?: bo
                 width={post.image.width}
                 height={post.image.height}
                 loading="lazy"
+                draggable={false}
                 className="h-40 w-full rounded-lg border border-border bg-muted object-contain"
               />
             )}

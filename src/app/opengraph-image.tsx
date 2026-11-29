@@ -119,7 +119,7 @@ export default async function Image() {
                         <div style={styles.wrapper}>
                             {imageUrl && (
                                 <div style={styles.imageSection}>
-                                    <img src={imageUrl} alt={DATA.name} style={styles.image} />
+                                    <img src={imageUrl} alt={DATA.name} style={styles.image} draggable={false} />
                                 </div>
                             )}
                             <div style={styles.mainContainer}>
