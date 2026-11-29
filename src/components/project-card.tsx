@@ -7,23 +7,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
 
+  // The wrapper keeps the exact final height, so the skeleton never shifts layout.
+  // The shimmer sits behind the image and is naturally covered once it loads.
   if (!src || imageError) {
     return <div className="w-full h-40 bg-muted" />;
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      width={800}
-      height={354}
-      className="w-full h-40 object-cover object-top"
-      onError={() => setImageError(true)}
-    />
+    <div className="relative h-40 w-full overflow-hidden bg-muted/60">
+      <Skeleton className="absolute inset-0 rounded-none" />
+      <Image
+        src={src}
+        alt={alt}
+        width={800}
+        height={354}
+        className="relative h-40 w-full object-cover object-top"
+        onError={() => setImageError(true)}
+      />
+    </div>
   );
 }
 

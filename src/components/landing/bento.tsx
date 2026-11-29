@@ -27,8 +27,10 @@ export function Tile({
   if (!animate) {
     return <div className={cn("h-full", className)}>{content}</div>;
   }
+  // Landing tiles must be visible in the very first paint. Staggered mount
+  // animations made sections appear milliseconds apart and looked like a load bug.
   return (
-    <BlurFade delay={delay} className={cn("h-full", className)}>
+    <BlurFade delay={delay} immediate className={cn("h-full", className)}>
       {content}
     </BlurFade>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { GitHubCalendar } from "react-github-calendar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { DATA } from "@/data/resume";
 
 const subscribe = () => () => {};
@@ -37,7 +38,14 @@ export default function GitHubSection() {
             errorMessage="Couldn't load GitHub activity right now."
           />
         ) : (
-          <div className="h-[128px]" />
+          // Same footprint as the calendar: no blank gap or jump after hydration.
+          <div className="flex h-[128px] items-center overflow-hidden" aria-hidden="true">
+            <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
+              {Array.from({ length: 53 * 7 }, (_, i) => (
+                <Skeleton key={i} className="size-2 rounded-[2px]" />
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>

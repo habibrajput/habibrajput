@@ -14,13 +14,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { BENTO_GRID, SectionHeading, Tile, TileLabel } from "@/components/landing/bento";
 import { SectionNav } from "@/components/landing/section-nav";
 import { SplitLayout } from "@/components/landing/split-layout";
-import dynamic from "next/dynamic";
-
-const WorkSection = dynamic(() => import("@/components/section/work-section"));
-const GitHubSection = dynamic(() => import("@/components/section/github-section"));
-const LinkedInSection = dynamic(() => import("@/components/section/linkedin-section"));
-const GallerySection = dynamic(() => import("@/components/section/gallery-section"));
-const ContactForm = dynamic(() => import("@/components/contact-form").then((m) => m.ContactForm));
+// Static imports keep every section in the initial HTML/hydration pass. Lazy
+// `next/dynamic` chunks were arriving milliseconds apart and made sections pop in.
+import WorkSection from "@/components/section/work-section";
+import GitHubSection from "@/components/section/github-section";
+import LinkedInSection from "@/components/section/linkedin-section";
+import GallerySection from "@/components/section/gallery-section";
+import { ContactForm } from "@/components/contact-form";
 
 const D = 0.04;
 const CORE_STACK = DATA.skills.slice(0, 12);
@@ -181,7 +181,14 @@ export default function Page() {
                 View project <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </span>
             </div>
-            <Image src={CURRENT.images[0].src} alt={CURRENT.images[0].alt} width={800} height={354} className="hidden w-1/2 object-cover object-left-top sm:block" />
+            <Image
+              src={CURRENT.images[0].src}
+              alt={CURRENT.images[0].alt}
+              width={800}
+              height={354}
+              priority
+              className="hidden w-1/2 object-cover object-left-top sm:block"
+            />
           </Link>
         </Tile>
 
@@ -203,7 +210,13 @@ export default function Page() {
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {DATA.work.map((work) => (
                 <span key={work.company} className="flex items-center gap-2">
-                  <img src={work.logoUrl} alt="" className="size-8 shrink-0 rounded-full border border-border bg-white object-contain p-0.5" />
+                  <img
+                    src={work.logoUrl}
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                    className="size-8 shrink-0 rounded-full border border-border bg-white object-contain p-0.5"
+                  />
                   <span className="flex flex-col leading-tight">
                     <span className="text-sm font-medium text-muted-foreground">{work.company}</span>
                     <span className="flex items-center gap-1 text-xs text-muted-foreground">

@@ -83,7 +83,8 @@ export default function GallerySection({ showHeader = true }: { showHeader?: boo
                   width={photo.width}
                   height={photo.height}
                   loading="lazy"
-                  className="h-auto w-full transition-transform duration-300 hover:scale-105"
+                  decoding="async"
+                  className="h-auto w-full bg-muted transition-transform duration-300 hover:scale-105"
                 />
               </a>
             ))}

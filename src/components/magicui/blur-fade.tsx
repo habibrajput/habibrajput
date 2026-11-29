@@ -16,6 +16,8 @@ interface BlurFadeProps {
   inView?: boolean;
   inViewMargin?: string;
   blur?: string;
+  /** Render in the final state on the very first paint (no entrance animation). */
+  immediate?: boolean;
 }
 const BlurFade = ({
   children,
@@ -27,6 +29,7 @@ const BlurFade = ({
   inView = false,
   inViewMargin = "-50px",
   blur = "6px",
+  immediate = false,
 }: BlurFadeProps) => {
   const ref = useRef(null);
   const inViewResult = useInView(ref, {
@@ -40,10 +43,10 @@ const BlurFade = ({
   };
   const combinedVariants = variant || defaultVariants;
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={!immediate}>
       <motion.div
         ref={ref}
-        initial="hidden"
+        initial={immediate ? false : "hidden"}
         animate={isInView ? "visible" : "hidden"}
         exit="hidden"
         variants={combinedVariants}
